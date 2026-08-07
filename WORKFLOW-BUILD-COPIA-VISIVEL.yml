@@ -1,0 +1,60 @@
+name: COMPILAR LIVRO DE PONTO WINDOWS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  compilar-windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+
+      - name: Conferir arquivos obrigatorios
+        shell: powershell
+        run: |
+          $arquivos = @("package.json", "main.js", "preload.js", "index.html", "styles.css", "app.js")
+          foreach ($arquivo in $arquivos) {
+            if (-not (Test-Path $arquivo)) {
+              Write-Error "ARQUIVO OBRIGATORIO AUSENTE: $arquivo"
+              exit 1
+            }
+            Write-Host "OK: $arquivo"
+          }
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar dependencias
+        run: npm install --no-audit --no-fund
+
+      - name: Compilar instalador EXE Windows 64 bits
+        run: npm run build:win
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+
+      - name: Conferir EXE gerado
+        shell: powershell
+        run: |
+          Get-ChildItem -Path dist -Recurse
+          if (-not (Get-ChildItem -Path dist -Filter "*.exe" -ErrorAction SilentlyContinue)) {
+            Write-Error "A compilacao terminou sem gerar arquivo EXE."
+            exit 1
+          }
+
+      - name: Disponibilizar EXE para download
+        uses: actions/upload-artifact@v4
+        with:
+          name: LIVRO-DE-PONTO-WINDOWS-X64
+          path: dist/*.exe
+          if-no-files-found: error
+          retention-days: 30

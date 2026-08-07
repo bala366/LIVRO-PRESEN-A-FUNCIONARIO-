@@ -1,0 +1,42 @@
+{
+  "name": "livro-ponto-digital",
+  "version": "1.0.0",
+  "description": "Livro de Ponto Digital - Controle de jornada de funcionarios",
+  "main": "main.js",
+  "author": "Livro de Ponto Digital",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "37.2.6",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "br.com.livrodeponto.digital",
+    "productName": "Livro de Ponto Digital",
+    "asar": true,
+    "directories": { "output": "dist" },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "styles.css",
+      "app.js",
+      "package.json"
+    ],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "artifactName": "Livro-de-Ponto-Digital-Setup-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Livro de Ponto Digital"
+    }
+  }
+}

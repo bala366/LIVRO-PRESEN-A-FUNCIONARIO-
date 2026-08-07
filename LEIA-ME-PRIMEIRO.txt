@@ -1,0 +1,12 @@
+LIVRO-PONTO-DIGITAL-V9
+
+ESTRUTURA PRINCIPAL:
+.github\workflows\build.yml  <- arquivo que faz o GitHub Actions aparecer
+index.html
+styles.css
+app.js
+main.js
+preload.js
+package.json
+
+A copia WORKFLOW-BUILD-COPIA-VISIVEL.yml e identica ao build.yml e serve apenas como seguranca visual.
